@@ -1,0 +1,19 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:8000",
+  "loginUser": "tes",
+  "loginPassword": "123456",
+  "executionArgs": {
+    "projectName": "website",
+    "projectPath": "D:\\website",
+    "testIds": [],
+    "additionalInstruction": "Use the updated test plan file that now includes TC005-TC010 for login modal and auth behavior. Execute all tests in the plan and include failures with root-cause notes.",
+    "serverMode": "development",
+    "envs": {
+      "API_KEY": "sk-user-g6bP8bi0N4HmxA-AnnxrDxISuzgQ79OzPHffOiXnYMjnntwsUYBGFV1hDyBAkC4F3E5ZnZuab3kFLM-VA7F5s8Qlqq194HXg05W11ZvJJWICuZzWzW_uxkYQD6lvQg4Qwjc"
+    }
+  },
+  "serverPort": 49287
+}

@@ -1,0 +1,62 @@
+version: "2"
+type: frontend
+tech_stack:
+  - html
+  - css
+  - vanilla-javascript
+  - supabase-js-cdn
+routes:
+  - path: /
+    file: index.html
+    auth_required: false
+    description: Landing page with hero, services, contact form, and auth modals.
+features:
+  - name: Email Password Login
+    description: User signs in via modal form and Supabase Auth password flow.
+    files:
+      - index.html
+    entry_route: /
+    user_interactions:
+      - Click Masuk button on desktop or mobile navigation.
+      - Fill email field in login modal.
+      - Fill password field in login modal.
+      - Click Masuk submit button to authenticate.
+      - Observe success/failure alert and auth profile state changes.
+    api_calls:
+      - method: POST
+        endpoint: https://smjdxaeiaibizorfqndr.supabase.co/auth/v1/token?grant_type=password
+    auth_required: false
+  - name: Account Registration
+    description: User creates account via modal and Supabase sign-up API.
+    files:
+      - index.html
+    entry_route: /
+    user_interactions:
+      - Click Daftar button from navigation.
+      - Fill username, email, and password fields.
+      - Click Daftar submit button.
+      - Observe verification/login follow-up behavior and alerts.
+    api_calls:
+      - method: POST
+        endpoint: https://smjdxaeiaibizorfqndr.supabase.co/auth/v1/signup
+    auth_required: false
+  - name: Google OAuth Login
+    description: User initiates Google OAuth login from login/register modal.
+    files:
+      - index.html
+    entry_route: /
+    user_interactions:
+      - Open login or register modal.
+      - Click Google button.
+      - Redirect to OAuth provider and return to page.
+    api_calls:
+      - method: GET
+        endpoint: https://smjdxaeiaibizorfqndr.supabase.co/auth/v1/authorize?provider=google
+    auth_required: false
+known_limitations:
+  - issue: Login/register result feedback is shown via blocking browser alert only.
+    location: index.html
+    impact: Poor UX and brittle automated UI assertions.
+  - issue: Supabase publishable key is embedded in client HTML.
+    location: index.html
+    impact: Key rotation and environment separation are harder to manage.

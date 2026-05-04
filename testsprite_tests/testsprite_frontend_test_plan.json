@@ -1,0 +1,212 @@
+[
+  {
+    "id": "TC001",
+    "title": "Full-viewport magenta background and caption render on landing page",
+    "description": "Verifies the landing page loads with a full-viewport magenta background and displays the specified caption text at the top.",
+    "category": "Full-page magenta background",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the page background is a solid magenta color across the full viewport"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the caption text 'Perhatikan bahwa halaman ini seharusnya berwarna magenta.' is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Landing page matches PRD visual parity for color and content",
+    "description": "Verifies the landing page visually matches the PRD reference for background color, caption, and H1–H6 content and order.",
+    "category": "Visual parity verification",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the page displays a full-viewport magenta background with the caption and the six headings stacked from H1 through H6 in the expected order"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "H2–H6 headings render with correct text and vertical order",
+    "description": "Verifies the H2 through H6 headings are displayed in order with the exact expected Indonesian text.",
+    "category": "Heading hierarchy (H1–H6)",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the headings appear in order with exact text: 'Ini adalah heading 2', 'Ini adalah heading 3', 'Ini adalah heading 4', 'Ini adalah heading 5', 'Ini adalah heading 6'"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "H1 heading text renders correctly",
+    "description": "Verifies the H1 heading appears on the landing page with the exact expected Indonesian text.",
+    "category": "Heading hierarchy (H1–H6)",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the H1 text 'Ini adalah heading 1' is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Login modal opens from desktop Masuk button",
+    "description": "Verifies clicking Masuk button in desktop header opens login modal with required fields and submit button.",
+    "category": "Login modal entry points",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Set viewport to desktop width and click the Masuk button in header desktop actions"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify login modal is visible and contains Email input, Password input, and Masuk submit button"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Login modal opens from mobile menu Masuk button",
+    "description": "Verifies mobile navigation Masuk button opens the login modal correctly.",
+    "category": "Login modal entry points",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Set viewport to mobile width, open hamburger menu, and click Masuk"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify login modal is visible after clicking mobile Masuk"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC007",
+    "title": "Login modal closes with close button and Escape key",
+    "description": "Verifies user can close login overlay via close icon and Escape keyboard key.",
+    "category": "Login modal behavior",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to / and open login modal"
+      },
+      {
+        "type": "action",
+        "description": "Click modal close button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify login modal becomes hidden"
+      },
+      {
+        "type": "action",
+        "description": "Open login modal again and press Escape key"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify login modal is hidden after pressing Escape"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Switch link navigates from login modal to register modal",
+    "description": "Verifies clicking buat akun link in login modal opens register modal and hides login modal.",
+    "category": "Login and register modal switching",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to / and open login modal"
+      },
+      {
+        "type": "action",
+        "description": "Click buat akun link"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify register modal is visible and login modal is hidden"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC009",
+    "title": "Login submit with invalid credentials shows failure alert",
+    "description": "Verifies invalid email/password submission shows an error feedback and does not switch to logged-in profile state.",
+    "category": "Login authentication",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to / and open login modal"
+      },
+      {
+        "type": "action",
+        "description": "Fill Email with invalid or non-registered address and fill Password with incorrect value"
+      },
+      {
+        "type": "action",
+        "description": "Submit login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify failure feedback is shown and auth profile UI remains hidden"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Google login button initiates OAuth flow",
+    "description": "Verifies Google button in login modal triggers OAuth sign-in intent.",
+    "category": "Login authentication",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to / and open login modal"
+      },
+      {
+        "type": "action",
+        "description": "Click Google button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify browser starts auth redirect flow to Supabase/Google authorization endpoint"
+      }
+    ],
+    "priority": "Medium"
+  }
+]
